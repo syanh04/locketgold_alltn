@@ -4,7 +4,7 @@
 
 Chọn ít nhất 2 hoặc 4 ảnh, chọn bố cục và bấm Tạo ảnh, sau đó tải PNG. Caption lưu trong localStorage của trình duyệt và có thể bị mất khi xóa dữ liệu trình duyệt; không coi đây là bản sao lưu.
 
-Chọn ô ảnh để phóng to hoặc xoay 90° từng ô; bấm Tạo ảnh để xem lại trước khi tải. Có thể lưu các điều chỉnh này trong preset của trình duyệt.
+Chọn ô ảnh để phóng to, xoay 90° hoặc dịch ảnh ngang/dọc nhằm chọn vùng cắt; bấm Tạo ảnh để xem lại trước khi tải. Có thể lưu các điều chỉnh này trong preset của trình duyệt.
 
 Chạy `npm test` để kiểm tra logic. Photobooth hỗ trợ bộ lọc, lớp khung PNG và xuất PNG/JPEG. Service worker ưu tiên mạng và lưu các tệp ứng dụng để hỗ trợ offline sau lần truy cập đầu, nhưng chưa được kiểm thử offline thực tế hoặc trên Safari/iPhone; chưa thể tuyên bố PWA hoàn chỉnh.
 

@@ -37,3 +37,4 @@
 - Thêm lựa chọn gửi ảnh Photobooth đầu tiên để Gemini tạo caption; kiểm tra định dạng và giới hạn 5 MiB cho ảnh AI.
 - Giới hạn dữ liệu phản hồi Gemini khi đọc theo luồng để giảm nguy cơ dùng quá nhiều bộ nhớ.
 - Thêm phóng to và xoay theo từng ô Photobooth và lưu điều chỉnh vào preset; sửa việc xóa khung khác làm mất khung đã chọn và tránh kết quả tìm khung cũ ghi đè kết quả mới.
+- Cho phép dịch vùng cắt theo từng ô, giữ vùng ảnh phủ kín khi xoay và lưu cùng preset cũ hoặc mới.
