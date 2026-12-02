@@ -58,3 +58,7 @@ Theo yêu cầu thu hẹp phạm vi sang module chẩn đoán, đã thêm endpoi
 
 Đã thêm quay camera và microphone cục bộ thử nghiệm, tự dừng sau 3 phút; `npm test` 28 pass và `node --check src/video.js` thành công, nhưng chưa kiểm thử luồng camera hoặc âm thanh thực tế và không có thiết bị iPhone. Module chẩn đoán chưa đổi; sản phẩm chưa hoàn thiện.
 
+Đã cập nhật GitHub commit e227571d1f42657e0a6b1653615191b7a40ccba2; Raw module, hai script, video và service worker trả HTTP 200 ở commit này. Module không đổi và vẫn là chẩn đoán thử nghiệm; chưa thử quay camera thực tế, AI thật, hoặc iPhone/Shadowrocket.
+
+Đã thêm luồng chia sẻ tệp ảnh/video qua Web Share, chỉ khi người dùng chọn tệp và bấm chia sẻ; 30 test pass, hai test chia sẻ dùng đối tượng mô phỏng. Chưa xác minh trên iPhone hoặc ứng dụng nhận; không khẳng định upload lên Locket hoạt động.
+

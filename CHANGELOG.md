@@ -28,4 +28,5 @@
 - Thêm endpoint xem chẩn đoán thử nghiệm và xuất bản riêng module chẩn đoán lên GitHub.
 - Thêm chữ caption lên ảnh photobooth và công bố mã web trạng thái đang phát triển.
 - Thêm quay video cục bộ thử nghiệm với camera và microphone, giới hạn 3 phút.
+- Thêm chia sẻ ảnh/video qua bảng chia sẻ hệ thống khi trình duyệt hỗ trợ.
 

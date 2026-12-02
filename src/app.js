@@ -4,6 +4,7 @@ import './video.js';
 import './frames.js';
 import './ai.js';
 import './diagnostics-ui.js';
+import './share-ui.js';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 const $=id=>document.getElementById(id), canvas=$('canvas'), ctx=canvas.getContext('2d');
 const stickerControls=document.createElement('div');stickerControls.innerHTML='<label>Sticker PNG <input id="sticker-file" type="file" accept="image/png"></label><label>Vị trí ngang (%) <input id="sticker-x" type="range" min="0" max="100" value="50"></label><label>Vị trí dọc (%) <input id="sticker-y" type="range" min="0" max="100" value="50"></label><label>Kích thước (%) <input id="sticker-size" type="range" min="5" max="100" value="25"></label><label>Xoay (độ) <input id="sticker-angle" type="range" min="-180" max="180" value="0"></label>'; $('render').before(stickerControls);
