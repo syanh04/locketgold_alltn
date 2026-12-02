@@ -1,0 +1,6 @@
+import {generateCaption} from './ai-client.js';
+export const ASSETS=['./','./style.css','./src/app.js','./src/core.js','./src/tools.js','./src/video.js','./src/frames.js','./src/ai.js','./src/ai-client.js','./src/diagnostics.js','./src/diagnostics-ui.js','./manifest.webmanifest','./sw.js','./icon.svg','./Locket_Ultimate.module','./scripts/firebase-diagnostics.js'];
+export async function inspectAssets(fetcher=fetch){return Promise.all(ASSETS.map(async path=>{try{const response=await fetcher(path,{cache:'no-store'});return {path,status:response.ok?'available':'http_error',httpStatus:response.status}}catch{return {path,status:'unreachable',httpStatus:null}}}))}
+export function diagnosticReport(assets,online){return {version:1,createdAt:new Date().toISOString(),browserOnline:!!online,assets,shadowrocket:'not_checked',firebase:'not_checked',gemini:'not_checked',note:'Kiểm tra tệp có thể sử dụng cache; không xác nhận kết nối backend hay thiết bị.'}}
+export async function inspectGemini(key,model,generate=generateCaption){if(!key.trim())return {status:'missing_key',httpStatus:null};try{await generate({key,model,topic:'Viết một câu chào ngắn.',style:'tự nhiên'});return {status:'ok',httpStatus:null}}catch(error){const match=String(error?.message||'').match(/\(HTTP (\d{3})\)/);return {status:match?'http_error':'error',httpStatus:match?Number(match[1]):null}}}
+
