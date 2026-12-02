@@ -66,3 +66,7 @@ Theo yêu cầu thu hẹp phạm vi sang module chẩn đoán, đã thêm endpoi
 
 Đã xuất ảnh 4 ô với bốn ảnh màu tổng hợp và quan sát đúng thứ tự trên desktop. Quay video được bổ sung kiểm tra microphone, giải phóng luồng nếu rời trang khi chờ quyền, và dừng khi dữ liệu ghi đạt ngưỡng khoảng 128 MiB (có thể vượt theo kích thước chunk). 32 test pass; hai test camera mô phỏng, chưa quay thật hoặc kiểm thử iPhone. Module Shadowrocket không thay đổi và vẫn thử nghiệm.
 
+Đã cập nhật GitHub commit 9e263d6b3f4b17e730de546131b1f1c77ef06fe8, xác minh Raw module, hai script, video, test và service worker trả HTTP 200. Module chẩn đoán không thay đổi; chưa kiểm thử iPhone hoặc Gemini thật.
+
+Đã gia cố cắt video với ngưỡng khoảng 128 MiB và hủy nếu đổi tệp trong lúc chờ seek; 34 test pass, các test mới mô phỏng. Thử thực tế desktop với video tổng hợp xuất WebM có VP9 và Opus, nhưng ffprobe không thấy metadata thời lượng và ffmpeg cảnh báo mốc thời gian không tăng; chưa bảo đảm đoạn cắt chính xác hoặc đồng bộ, chưa thử trên iPhone. Module chẩn đoán không đổi.
+

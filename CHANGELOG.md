@@ -30,4 +30,5 @@
 - Thêm quay video cục bộ thử nghiệm với camera và microphone, giới hạn 3 phút.
 - Thêm chia sẻ ảnh/video qua bảng chia sẻ hệ thống khi trình duyệt hỗ trợ.
 - Ngắt luồng camera khi rời trang trong lúc chờ quyền; kiểm tra microphone và ngưỡng dữ liệu ghi thử nghiệm.
+- Giới hạn dữ liệu khi cắt video, hủy an toàn khi đổi tệp và cảnh báo WebM thiếu metadata thời lượng.
 

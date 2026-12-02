@@ -27,3 +27,5 @@ Tính năng quay video cục bộ thử nghiệm xin quyền camera và micropho
 Phần chia sẻ mở bảng chia sẻ hệ thống cho ảnh hoặc video đã chọn khi trình duyệt hỗ trợ. Việc ứng dụng đích nhận tệp hay tải lên Locket chưa được xác minh trên iPhone.
 
 Quay video thử nghiệm cũng dừng khi dữ liệu ghi đạt khoảng 128 MiB; ngưỡng có thể vượt theo kích thước từng chunk và không bảo đảm tránh hết bộ nhớ trên mọi máy.
+
+Video WebM cắt bằng trình duyệt có thể thiếu metadata thời lượng hoặc có mốc thời gian không đều; chưa bảo đảm dùng lại để cắt hoặc đồng bộ chính xác. Nên giữ bản gốc và kiểm tra file xuất.
