@@ -2,6 +2,8 @@
 
 Ứng dụng web độc lập, không liên kết hoặc mở khóa tính năng của Locket. Cần Node.js để chạy kiểm thử và máy chủ tĩnh; ví dụ `npx serve .` (lệnh này có thể tải gói từ mạng), hoặc dùng bất kỳ máy chủ tĩnh sẵn có. Truy cập qua HTTPS khi dùng trên iPhone.
 
+Ứng dụng đã triển khai riêng tư tại [Locket Ultimate Toolkit](https://locket-ultimate-toolkit.aerialglove9.chatgpt.site/). Cần đăng nhập bằng tài khoản ChatGPT của chủ trang. Trạng thái triển khai thành công, nhưng các chức năng trên iPhone chưa được xác minh. Có thể tạo bản tĩnh từ mã nguồn bằng `node scripts/build-static.js`; kết quả nằm trong `dist/`.
+
 Chọn ít nhất 2 hoặc 4 ảnh, chọn bố cục và bấm Tạo ảnh, sau đó tải PNG. Caption lưu trong localStorage của trình duyệt và có thể bị mất khi xóa dữ liệu trình duyệt; không coi đây là bản sao lưu.
 
 Chọn ô ảnh để phóng to, xoay 90° hoặc dịch ảnh ngang/dọc nhằm chọn vùng cắt; bấm Tạo ảnh để xem lại trước khi tải. Có thể lưu các điều chỉnh này trong preset của trình duyệt.
@@ -10,7 +12,7 @@ Chạy `npm test` để kiểm tra logic. Photobooth hỗ trợ bộ lọc, lớ
 
 Ứng dụng có caption chỉnh sửa và phân loại, lựa chọn ghép caption lên ảnh, sticker PNG và widget ảnh. Phần Gemini tùy chọn gửi key cùng nội dung trực tiếp đến Google; chưa kiểm thử thành công với key thật. Video cắt thử nghiệm bằng MediaRecorder trên trình duyệt hỗ trợ, không bảo đảm âm thanh hoặc hỗ trợ iPhone. Các chức năng này không thay đổi ứng dụng hoặc quyền Locket.
 
-Module Shadowrocket đi kèm là bản chẩn đoán Firebase thử nghiệm, không phải công cụ mở khóa và không tích hợp AI/Photobooth vào Locket. Xem `SHADOWROCKET.md`. Mã nguồn được đăng trên GitHub không có nghĩa ứng dụng web đã được triển khai; cần một máy chủ HTTPS để mở trên iPhone.
+Module Shadowrocket đi kèm là bản chẩn đoán Firebase thử nghiệm, không phải công cụ mở khóa và không tích hợp AI/Photobooth vào Locket. Xem `SHADOWROCKET.md`.
 
 Tính năng quay video cục bộ thử nghiệm xin quyền camera và microphone, dừng sau tối đa 3 phút và tải tệp về; không tự upload. Chưa kiểm thử chức năng quay hoặc âm thanh trên iPhone.
 

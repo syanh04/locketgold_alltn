@@ -4,10 +4,10 @@
 
 # Bản thử nghiệm: HTTPS Decrypt cần tin cậy CA do bạn tự quản lý.
 # Không có tính năng AI/photobooth trong module; dùng ứng dụng web đi kèm.
+# Ứng dụng web riêng tư: https://locket-ultimate-toolkit.aerialglove9.chatgpt.site/
 [Script]
 firebase-summary = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/v1\/projects\/locket-4252a\/namespaces\/firebase:fetch(?:\?|$), script-path=https://raw.githubusercontent.com/syanh04/locketgold_alltn/main/scripts/firebase-diagnostics.js, requires-body=true, max-size=1048576, timeout=10
 firebase-status = type=http-response, pattern=^https:\/\/firebaseremoteconfig\.googleapis\.com\/locket-ultimate-status(?:\?|$), script-path=https://raw.githubusercontent.com/syanh04/locketgold_alltn/main/scripts/show-diagnostics.js, requires-body=true, max-size=65536, timeout=10
 
 [MITM]
 hostname = %APPEND% firebaseremoteconfig.googleapis.com
-

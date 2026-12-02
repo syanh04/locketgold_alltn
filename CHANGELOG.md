@@ -38,3 +38,4 @@
 - Giới hạn dữ liệu phản hồi Gemini khi đọc theo luồng để giảm nguy cơ dùng quá nhiều bộ nhớ.
 - Thêm phóng to và xoay theo từng ô Photobooth và lưu điều chỉnh vào preset; sửa việc xóa khung khác làm mất khung đã chọn và tránh kết quả tìm khung cũ ghi đè kết quả mới.
 - Cho phép dịch vùng cắt theo từng ô, giữ vùng ảnh phủ kín khi xoay và lưu cùng preset cũ hoặc mới.
+- Triển khai ứng dụng web lên HTTPS riêng tư và thêm lệnh chuẩn bị bản tĩnh; module tham chiếu địa chỉ ứng dụng trong chú thích.
