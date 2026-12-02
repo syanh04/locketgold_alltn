@@ -4,6 +4,8 @@
 
 Chọn ít nhất 2 hoặc 4 ảnh, chọn bố cục và bấm Tạo ảnh, sau đó tải PNG. Caption lưu trong localStorage của trình duyệt và có thể bị mất khi xóa dữ liệu trình duyệt; không coi đây là bản sao lưu.
 
+Chọn ô ảnh để phóng to hoặc xoay 90° từng ô; bấm Tạo ảnh để xem lại trước khi tải. Có thể lưu các điều chỉnh này trong preset của trình duyệt.
+
 Chạy `npm test` để kiểm tra logic. Photobooth hỗ trợ bộ lọc, lớp khung PNG và xuất PNG/JPEG. Service worker ưu tiên mạng và lưu các tệp ứng dụng để hỗ trợ offline sau lần truy cập đầu, nhưng chưa được kiểm thử offline thực tế hoặc trên Safari/iPhone; chưa thể tuyên bố PWA hoàn chỉnh.
 
 Ứng dụng có caption chỉnh sửa và phân loại, lựa chọn ghép caption lên ảnh, sticker PNG và widget ảnh. Phần Gemini tùy chọn gửi key cùng nội dung trực tiếp đến Google; chưa kiểm thử thành công với key thật. Video cắt thử nghiệm bằng MediaRecorder trên trình duyệt hỗ trợ, không bảo đảm âm thanh hoặc hỗ trợ iPhone. Các chức năng này không thay đổi ứng dụng hoặc quyền Locket.

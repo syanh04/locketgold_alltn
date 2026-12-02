@@ -1,5 +1,6 @@
 export function slots(count,width,height){if(![2,4].includes(count))throw new Error('Bố cục không hợp lệ');const gap=40,cols=count===2?1:2,rows=2;const w=(width-gap*(cols+1))/cols,h=(height-gap*(rows+1))/rows;return Array.from({length:count},(_,i)=>({x:gap+(i%cols)*(w+gap),y:gap+Math.floor(i/cols)*(h+gap),w,h}));}
 export function cover(iw,ih,w,h){const scale=Math.max(w/iw,h/ih);return {w:iw*scale,h:ih*scale,x:(w-iw*scale)/2,y:(h-ih*scale)/2};}
+export function photoTransform(iw,ih,w,h,zoom,angle){if(![iw,ih,w,h,zoom].every(Number.isFinite)||Math.min(iw,ih,w,h)<=0||zoom<1||zoom>2.5||![0,90,180,270].includes(angle))throw Error('Điều chỉnh ảnh không hợp lệ.');const sideways=angle===90||angle===270;const target=cover(iw,ih,sideways?h:w,sideways?w:h);return {width:target.w*zoom,height:target.h*zoom,rotation:angle*Math.PI/180};}
 export function searchCaptions(items,query){return items.filter(x=>x.text.toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi')));}
 export function validVideoRange(start,end,duration){return Number.isFinite(start)&&Number.isFinite(end)&&Number.isFinite(duration)&&start>=0&&end>start&&end<=duration;}
 export async function addWebmDuration(blob,durationMs){
@@ -24,4 +25,3 @@ export async function addWebmDuration(blob,durationMs){
 export function photoSources(files,count,aiPhoto){if(![2,4].includes(count))throw Error('Bố cục không hợp lệ.');const required=count-(aiPhoto?1:0);if(files.length<required)throw Error('Không đủ ảnh cho bố cục.');return aiPhoto?[aiPhoto,...files.slice(0,required)]:files.slice(0,count);}
 export function makeRules(input,policy){const group=policy.trim();if(!/^[\p{L}\p{N}_ .-]{1,64}$/u.test(group))throw new Error('Tên nhóm chính sách không hợp lệ.');const names=input.split(/\r?\n/).map(x=>x.trim().toLowerCase()).filter(Boolean);if(!names.length)throw new Error('Hãy nhập hostname.');for(const name of names){if(name.length>253||!name.split('.').every(part=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(part))||!name.includes('.'))throw new Error('Hostname không hợp lệ: '+name)}return [...new Set(names)].map(name=>`DOMAIN,${name},${group}`).join('\n')}
 export function makeRuleModule(input,policy){return `#!name=Quy tắc cá nhân\n#!desc=Định tuyến hostname do người dùng chọn\n\n[Rule]\n${makeRules(input,policy)}\n`;}
-
