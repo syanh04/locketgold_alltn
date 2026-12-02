@@ -25,3 +25,5 @@ Module Shadowrocket đi kèm là bản chẩn đoán Firebase thử nghiệm, kh
 Tính năng quay video cục bộ thử nghiệm xin quyền camera và microphone, tự dừng sau tối đa 3 phút và tải tệp về; không tự upload. Chưa kiểm thử quay hoặc âm thanh trên iPhone.
 
 Phần chia sẻ mở bảng chia sẻ hệ thống cho ảnh hoặc video đã chọn khi trình duyệt hỗ trợ. Việc ứng dụng đích nhận tệp hay tải lên Locket chưa được xác minh trên iPhone.
+
+Quay video thử nghiệm cũng dừng khi dữ liệu ghi đạt khoảng 128 MiB; ngưỡng có thể vượt theo kích thước từng chunk và không bảo đảm tránh hết bộ nhớ trên mọi máy.

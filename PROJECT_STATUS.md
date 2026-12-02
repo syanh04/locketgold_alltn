@@ -62,3 +62,7 @@ Theo yêu cầu thu hẹp phạm vi sang module chẩn đoán, đã thêm endpoi
 
 Đã thêm luồng chia sẻ tệp ảnh/video qua Web Share, chỉ khi người dùng chọn tệp và bấm chia sẻ; 30 test pass, hai test chia sẻ dùng đối tượng mô phỏng. Chưa xác minh trên iPhone hoặc ứng dụng nhận; không khẳng định upload lên Locket hoạt động.
 
+Đã cập nhật GitHub commit a720374278a22667ed6f08b27b2b3d729fdc3493 và xác minh Raw module, hai script, share, app và service worker trả HTTP 200. Module không thay đổi; chưa có kiểm thử iPhone, AI thật hoặc chia sẻ thực tế.
+
+Đã xuất ảnh 4 ô với bốn ảnh màu tổng hợp và quan sát đúng thứ tự trên desktop. Quay video được bổ sung kiểm tra microphone, giải phóng luồng nếu rời trang khi chờ quyền, và dừng khi dữ liệu ghi đạt ngưỡng khoảng 128 MiB (có thể vượt theo kích thước chunk). 32 test pass; hai test camera mô phỏng, chưa quay thật hoặc kiểm thử iPhone. Module Shadowrocket không thay đổi và vẫn thử nghiệm.
+

@@ -1,4 +1,4 @@
-const CACHE='locket-toolkit-v21';
+const CACHE='locket-toolkit-v22';
 const ASSETS=['./','./index.html','./style.css','./src/app.js','./src/core.js','./src/tools.js','./src/video.js','./src/frames.js','./src/ai.js','./src/ai-client.js','./src/diagnostics.js','./src/diagnostics-ui.js','./src/share.js','./src/share-ui.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('locket-toolkit-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
