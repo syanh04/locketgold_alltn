@@ -2,7 +2,7 @@ import {slots,cover,searchCaptions,photoSources} from './core.js';
 import './tools.js';
 import './video.js?v=27';
 import './frames.js';
-import './ai.js?v=28';
+import './ai.js?v=29';
 import './diagnostics-ui.js';
 import './share-ui.js';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});

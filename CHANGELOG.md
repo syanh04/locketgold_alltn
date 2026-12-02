@@ -35,3 +35,4 @@
 - Giảm lỗi cache khi nâng cấp bằng cách đánh phiên bản các import video/core.
 - Thêm công cụ kiểm tra DTS WebM theo từng luồng bằng ffprobe; thử với video tổng hợp xuất trên Chromium.
 - Thêm lựa chọn gửi ảnh Photobooth đầu tiên để Gemini tạo caption; kiểm tra định dạng và giới hạn 5 MiB cho ảnh AI.
+- Giới hạn dữ liệu phản hồi Gemini khi đọc theo luồng để giảm nguy cơ dùng quá nhiều bộ nhớ.

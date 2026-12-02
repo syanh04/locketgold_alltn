@@ -20,4 +20,6 @@ Video WebM cắt bằng trình duyệt được thử bổ sung metadata thời 
 
 Để gợi ý caption theo ảnh Photobooth, chọn ảnh đầu tiên ở phần Photobooth, nhập chủ đề, đánh dấu tùy chọn gửi ảnh tại phần AI Caption rồi bấm tạo. Ảnh và key được gửi trực tiếp tới Google khi bấm; chỉ hỗ trợ PNG/JPEG/WebP tối đa 5 MiB. Bỏ chọn để tạo caption chỉ từ chủ đề. Chức năng ảnh kèm caption chưa được thử với API thật.
 
+Phản hồi Gemini được đọc theo luồng và dừng nếu vượt 8 MiB; trình duyệt phải hỗ trợ đọc luồng phản hồi. Giới hạn này không bảo đảm tránh hết bộ nhớ trên mọi thiết bị.
+
 Để kiểm tra mốc giải mã của từng luồng video xuất, cài FFmpeg/ffprobe rồi chạy `node scripts/check-webm-timestamps.js duong-dan-video.webm`. Nếu ffprobe không có trong PATH, đặt biến `FFPROBE_BIN` trỏ tới tệp thực thi. Công cụ báo số gói thiếu DTS hoặc DTS không tăng; mã thoát 0 là không phát hiện lỗi này, 1 là có cảnh báo, 2 là không đọc được. Kiểm tra này không xác minh đồng bộ nghe nhìn. Cảnh báo DTS khi FFmpeg xuất sang null có thể do quy đổi timebase đầu ra; đối chiếu gói nguồn và thử `-fps_mode passthrough -enc_time_base:v 1:1000` trước khi kết luận tệp nguồn lỗi.
