@@ -70,3 +70,7 @@ Theo yêu cầu thu hẹp phạm vi sang module chẩn đoán, đã thêm endpoi
 
 Đã gia cố cắt video với ngưỡng khoảng 128 MiB và hủy nếu đổi tệp trong lúc chờ seek; 34 test pass, các test mới mô phỏng. Thử thực tế desktop với video tổng hợp xuất WebM có VP9 và Opus, nhưng ffprobe không thấy metadata thời lượng và ffmpeg cảnh báo mốc thời gian không tăng; chưa bảo đảm đoạn cắt chính xác hoặc đồng bộ, chưa thử trên iPhone. Module chẩn đoán không đổi.
 
+Đã cập nhật GitHub commit 11b6aac00eb80980856f99122c072923547a429c; Raw module, hai script, video, test và service worker trả HTTP 200. Module vẫn là bản chẩn đoán thử nghiệm, chưa All-in-One. Giới hạn metadata video, AI thật và iPhone chưa được giải quyết.
+
+Đã bổ sung metadata thời lượng ước tính vào WebM mà không tái mã hóa payload; video tổng hợp desktop sau sửa được ffprobe đọc thời lượng 1,559699 giây với VP9/Opus và không còn cảnh báo cấu trúc; ffmpeg còn cảnh báo timestamp khi xuất sang null. Chưa xác minh đồng bộ chính xác, các tệp khác hay iPhone. Đã thêm version cho import video/core và thử khởi động lại trên origin từng có cache cũ; chưa kiểm thử offline thực tế. 37 test pass. Module chẩn đoán không đổi.
+

@@ -1,6 +1,6 @@
 import {slots,cover,searchCaptions,photoSources} from './core.js';
 import './tools.js';
-import './video.js';
+import './video.js?v=27';
 import './frames.js';
 import './ai.js';
 import './diagnostics-ui.js';

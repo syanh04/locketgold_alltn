@@ -28,4 +28,4 @@ Phần chia sẻ mở bảng chia sẻ hệ thống cho ảnh hoặc video đã 
 
 Quay video thử nghiệm cũng dừng khi dữ liệu ghi đạt khoảng 128 MiB; ngưỡng có thể vượt theo kích thước từng chunk và không bảo đảm tránh hết bộ nhớ trên mọi máy.
 
-Video WebM cắt bằng trình duyệt có thể thiếu metadata thời lượng hoặc có mốc thời gian không đều; chưa bảo đảm dùng lại để cắt hoặc đồng bộ chính xác. Nên giữ bản gốc và kiểm tra file xuất.
+Video WebM cắt bằng trình duyệt được thử bổ sung metadata thời lượng ước tính khi cấu trúc phù hợp; nếu không nhận diện được, ứng dụng giữ nguyên tệp đã ghi. Thời điểm cắt và đồng bộ âm thanh chưa được bảo đảm chính xác; nên giữ bản gốc và kiểm tra file xuất.

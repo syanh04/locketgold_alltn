@@ -31,4 +31,6 @@
 - Thêm chia sẻ ảnh/video qua bảng chia sẻ hệ thống khi trình duyệt hỗ trợ.
 - Ngắt luồng camera khi rời trang trong lúc chờ quyền; kiểm tra microphone và ngưỡng dữ liệu ghi thử nghiệm.
 - Giới hạn dữ liệu khi cắt video, hủy an toàn khi đổi tệp và cảnh báo WebM thiếu metadata thời lượng.
+- Bổ sung metadata thời lượng WebM ước tính mà giữ nguyên dữ liệu khung hình/âm thanh; dự phòng khi cấu trúc không nhận diện được.
+- Giảm lỗi cache khi nâng cấp bằng cách đánh phiên bản các import video/core.
 

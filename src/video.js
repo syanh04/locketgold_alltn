@@ -1,4 +1,4 @@
-import {validVideoRange} from './core.js';
+import {validVideoRange,addWebmDuration} from './core.js?v=27';
 const preview=document.getElementById('video-preview');
 const fileInput=document.getElementById('video-file');
 preview.nextElementSibling.textContent='Xuất theo thời gian thực nếu trình duyệt hỗ trợ; định dạng và âm thanh phụ thuộc trình duyệt.';
@@ -36,19 +36,20 @@ $('video-trim').onclick=async()=>{
  if(typeof MediaRecorder==='undefined'||typeof preview.captureStream!=='function'){status.textContent='Trình duyệt này không hỗ trợ xuất video bằng công cụ này.';return}
  const mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4'].find(type=>MediaRecorder.isTypeSupported(type));
  if(!mime){status.textContent='Không có định dạng ghi video được hỗ trợ.';return}
- let stream,recorder,timer,cancelled=false,finish,recordedBytes=0,limitReached=false;
+ let stream,recorder,timer,cancelled=false,finish,recordedBytes=0,limitReached=false,startedAt=0,recordedMs=0;
  $('video-trim').disabled=true;
  try{
   preview.pause();preview.currentTime=start;
   await new Promise((resolve,reject)=>{if(!preview.seeking){resolve();return}const timeout=setTimeout(()=>{cleanup();reject(Error('Không thể tìm vị trí video.'))},10000);function cleanup(){clearTimeout(timeout);preview.removeEventListener('seeked',done)}function done(){cleanup();resolve()}preview.addEventListener('seeked',done,{once:true})});
   if(epoch!==videoEpoch)throw Error('Video đã thay đổi hoặc trang đã đóng.');
   stream=preview.captureStream();const chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:Number($('video-quality').value)});
-  const complete=new Promise((resolve,reject)=>{finish=resolve;recorder.ondataavailable=e=>{if(e.data.size){chunks.push(e.data);recordedBytes+=e.data.size;if(recordedBytes>=128*1024*1024&&recorder.state==='recording'){limitReached=true;recorder.stop()}}};recorder.onerror=()=>reject(Error('Không thể ghi video.'));recorder.onstop=()=>resolve(new Blob(chunks,{type:recorder.mimeType}))});
+  const complete=new Promise((resolve,reject)=>{finish=resolve;recorder.ondataavailable=e=>{if(e.data.size){chunks.push(e.data);recordedBytes+=e.data.size;if(recordedBytes>=128*1024*1024&&recorder.state==='recording'){limitReached=true;recorder.stop()}}};recorder.onerror=()=>reject(Error('Không thể ghi video.'));recorder.onstop=()=>{recordedMs=Math.max(0,performance.now()-startedAt);resolve(new Blob(chunks,{type:recorder.mimeType}))}});
   cancelCurrent=()=>{cancelled=true;if(recorder.state!=='inactive')recorder.stop();else finish?.()};$('video-cancel').disabled=false;
-  recorder.start(1000);await preview.play();if(epoch!==videoEpoch){cancelCurrent();throw Error('Video đã thay đổi hoặc trang đã đóng.')}status.textContent=stream.getAudioTracks().length?'Đang xuất theo thời gian thực, bao gồm âm thanh nếu trình duyệt hỗ trợ.':'Đang xuất theo thời gian thực; không phát hiện luồng âm thanh.';
+  startedAt=performance.now();recorder.start(1000);await preview.play();if(epoch!==videoEpoch){cancelCurrent();throw Error('Video đã thay đổi hoặc trang đã đóng.')}status.textContent=stream.getAudioTracks().length?'Đang xuất theo thời gian thực, bao gồm âm thanh nếu trình duyệt hỗ trợ.':'Đang xuất theo thời gian thực; không phát hiện luồng âm thanh.';
   timer=setInterval(()=>{if(preview.currentTime>=end||preview.ended){clearInterval(timer);if(recorder.state!=='inactive')recorder.stop()}else if(preview.paused){cancelled=true;clearInterval(timer);if(recorder.state!=='inactive')recorder.stop()}},50);
-  const blob=await complete;if(cancelled){status.textContent='Đã hủy xuất.';return}if(!blob?.size)throw Error('Video xuất rỗng.');
-  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=mime.startsWith('video/mp4')?'video-cat.mp4':'video-cat.webm';link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent=limitReached?'Đã dừng sớm do giới hạn dữ liệu; video có thể chưa đủ đoạn chọn.':mime.startsWith('video/webm')?'Đã xuất WebM; một số trình duyệt có thể không ghi metadata thời lượng. Hãy kiểm tra âm thanh và đoạn cắt.':'Đã xuất video; hãy kiểm tra âm thanh và đoạn cắt.';
+  let blob=await complete;if(cancelled){status.textContent='Đã hủy xuất.';return}if(!blob?.size)throw Error('Video xuất rỗng.');
+  let metadataAdded=false;if(mime.startsWith('video/webm')&&recordedMs>0){try{const fixed=await addWebmDuration(blob,recordedMs);if(fixed){metadataAdded=true;blob=fixed}}catch{/* Giữ bản xuất gốc nếu không thể bổ sung metadata. */}}
+  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=mime.startsWith('video/mp4')?'video-cat.mp4':'video-cat.webm';link.click();setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent=limitReached?'Đã dừng sớm do giới hạn dữ liệu; video có thể chưa đủ đoạn chọn.':mime.startsWith('video/webm')?(metadataAdded?'Đã bổ sung metadata thời lượng ước tính; hãy kiểm tra âm thanh và đoạn cắt.':'Đã xuất WebM; chưa xác minh metadata thời lượng. Hãy kiểm tra âm thanh và đoạn cắt.'):'Đã xuất video; hãy kiểm tra âm thanh và đoạn cắt.';
  }catch(e){status.textContent='Không xuất được video: '+e.message}finally{clearInterval(timer);preview.pause();if(recorder&&recorder.state!=='inactive')recorder.stop();stream?.getTracks().forEach(track=>track.stop());cancelCurrent=null;$('video-trim').disabled=false;$('video-cancel').disabled=true}
 };
 
