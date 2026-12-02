@@ -2,7 +2,7 @@ import {slots,cover,searchCaptions,photoSources} from './core.js';
 import './tools.js';
 import './video.js?v=27';
 import './frames.js';
-import './ai.js';
+import './ai.js?v=28';
 import './diagnostics-ui.js';
 import './share-ui.js';
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
@@ -18,4 +18,3 @@ const folderFilterLabel=document.createElement('label');folderFilterLabel.textCo
 function persist(next){try{localStorage.setItem('captions',JSON.stringify(next));items=next;refresh();return true}catch{$('caption-status').textContent='Không thể lưu thay đổi.';return false}}
 function refresh(){const current=folderFilter.value;folderFilter.replaceChildren();const all=document.createElement('option');all.value='';all.textContent='Tất cả';folderFilter.append(all);for(const name of [...new Set(items.map(x=>x.folder).filter(Boolean))].sort()){const option=document.createElement('option');option.value=name;option.textContent=name;folderFilter.append(option)}folderFilter.value=[...folderFilter.options].some(x=>x.value===current)?current:'';const list=$('captions');list.replaceChildren();for(const item of searchCaptions(items,$('search').value).filter(x=>!folderFilter.value||x.folder===folderFilter.value)){const li=document.createElement('li'),span=document.createElement('span'),edit=document.createElement('button'),del=document.createElement('button');span.textContent=(item.folder?'['+item.folder+'] ':'')+item.text;edit.textContent='Sửa';edit.onclick=()=>{editing=item.id;$('caption').value=item.text;folder.value=item.folder||'';$('save').textContent='Lưu thay đổi';$('caption').focus()};del.textContent='Xóa';del.onclick=()=>{if(persist(items.filter(x=>x.id!==item.id))&&editing===item.id){editing=null;$('caption').value='';$('save').textContent='Lưu caption'}};li.append(span,edit,del);list.append(li)}}
 $('save').onclick=()=>{const value=$('caption').value.trim();if(!value)return;const entry={id:editing||crypto.randomUUID(),text:value,folder:folder.value.trim()};const next=editing?items.map(x=>x.id===editing?entry:x):[entry,...items];if(persist(next)){editing=null;$('caption').value='';folder.value='';$('save').textContent='Lưu caption';$('caption-status').textContent='Đã lưu trên trình duyệt này.'}};$('search').oninput=refresh;folderFilter.onchange=refresh;refresh();
-
