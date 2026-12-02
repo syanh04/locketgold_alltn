@@ -33,4 +33,4 @@
 - Giới hạn dữ liệu khi cắt video, hủy an toàn khi đổi tệp và cảnh báo WebM thiếu metadata thời lượng.
 - Bổ sung metadata thời lượng WebM ước tính mà giữ nguyên dữ liệu khung hình/âm thanh; dự phòng khi cấu trúc không nhận diện được.
 - Giảm lỗi cache khi nâng cấp bằng cách đánh phiên bản các import video/core.
-
+- Thêm công cụ kiểm tra DTS WebM theo từng luồng bằng ffprobe; thử với video tổng hợp xuất trên Chromium.

@@ -74,3 +74,6 @@ Theo yêu cầu thu hẹp phạm vi sang module chẩn đoán, đã thêm endpoi
 
 Đã bổ sung metadata thời lượng ước tính vào WebM mà không tái mã hóa payload; video tổng hợp desktop sau sửa được ffprobe đọc thời lượng 1,559699 giây với VP9/Opus và không còn cảnh báo cấu trúc; ffmpeg còn cảnh báo timestamp khi xuất sang null. Chưa xác minh đồng bộ chính xác, các tệp khác hay iPhone. Đã thêm version cho import video/core và thử khởi động lại trên origin từng có cache cũ; chưa kiểm thử offline thực tế. 37 test pass. Module chẩn đoán không đổi.
 
+Đã cập nhật GitHub commit a493463998569824608f66f4d6902addd0581d7b; Raw module, hai script, core, video, app và service worker trả HTTP 200. Module All-in-One, xác minh Gemini thật và iPhone vẫn chưa hoàn thành.
+
+Đã xuất lại video tổng hợp 1,5 giây trên Chromium desktop. ffprobe cho thấy 26 gói hình và 38 gói tiếng đều có DTS tăng, không thiếu DTS; giải mã sang null với timebase 1/1000 và passthrough không cảnh báo. Điều này cho thấy cảnh báo trước có thể do quy đổi mốc thời gian đầu ra, không chứng minh mọi WebM đều đúng. Thêm công cụ kiểm tra DTS riêng theo luồng và hai bài kiểm thử; `npm test` 39 pass. Chưa kiểm tra đồng bộ nghe nhìn chính xác, Gemini thật hoặc iPhone. Module vẫn chỉ chẩn đoán, chưa All-in-One.
