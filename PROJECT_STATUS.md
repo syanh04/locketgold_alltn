@@ -54,3 +54,7 @@ Theo yêu cầu, hoãn kiểm thử Gemini bằng key. Đã sửa chẩn đoán 
 
 Theo yêu cầu thu hẹp phạm vi sang module chẩn đoán, đã thêm endpoint xem trạng thái thử nghiệm, kiểm thử mô phỏng 28 pass, và công bố module, hai script và hướng dẫn lên repository công khai `syanh04/locketgold_alltn`. Bốn URL Raw trả HTTP 200 và nội dung khớp tệp cục bộ (chuẩn hóa kết thúc dòng). Chưa kiểm thử thực tế trên iPhone/Shadowrocket; endpoint trạng thái có thể trả HTTP 404 và Safari có thể không hiển thị body. Đây không phải module mở khóa Gold hoặc sản phẩm All-in-One.
 
+Đã thêm caption lên ảnh photobooth và kiểm tra tạo/xuất PNG trên desktop; 28 test pass. Đã cập nhật mã ứng dụng web đang phát triển lên GitHub commit 128c55c445794bf004ac052b5399db8ac985ee6c; module chẩn đoán không thay đổi. Đã kiểm tra các URL Raw module, script, index, AI, video và README trả HTTP 200. Chưa triển khai máy chủ HTTPS cho ứng dụng web, chưa kiểm thử AI bằng key thật thành công hoặc Shadowrocket/iPhone; sản phẩm chưa hoàn thiện.
+
+Đã thêm quay camera và microphone cục bộ thử nghiệm, tự dừng sau 3 phút; `npm test` 28 pass và `node --check src/video.js` thành công, nhưng chưa kiểm thử luồng camera hoặc âm thanh thực tế và không có thiết bị iPhone. Module chẩn đoán chưa đổi; sản phẩm chưa hoàn thiện.
+

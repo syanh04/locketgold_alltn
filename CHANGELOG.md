@@ -26,4 +26,6 @@
 - Thêm kiểm tra Gemini theo yêu cầu người dùng, chỉ ghi mã trạng thái vào báo cáo.
 - Ghi trạng thái chẩn đoán khi response Firebase ở dạng byte hoặc thiếu body.
 - Thêm endpoint xem chẩn đoán thử nghiệm và xuất bản riêng module chẩn đoán lên GitHub.
+- Thêm chữ caption lên ảnh photobooth và công bố mã web trạng thái đang phát triển.
+- Thêm quay video cục bộ thử nghiệm với camera và microphone, giới hạn 3 phút.
 

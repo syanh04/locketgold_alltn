@@ -22,3 +22,4 @@ Chạy `npm test` để kiểm tra logic. Photobooth hỗ trợ bộ lọc, lớ
 
 Module Shadowrocket đi kèm là bản chẩn đoán Firebase thử nghiệm, không phải công cụ mở khóa và không tích hợp AI/Photobooth vào Locket. Xem `SHADOWROCKET.md`. Mã nguồn được đăng trên GitHub không có nghĩa ứng dụng web đã được triển khai; cần một máy chủ HTTPS để mở trên iPhone.
 
+Tính năng quay video cục bộ thử nghiệm xin quyền camera và microphone, tự dừng sau tối đa 3 phút và tải tệp về; không tự upload. Chưa kiểm thử quay hoặc âm thanh trên iPhone.
